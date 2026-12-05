@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ChatRoom</title>
+<meta name="theme-color" content="#090d1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffb020'/%3E%3Cpath d='M10 22l1-4a6 6 0 1 1 3 3z' fill='none' stroke='%231b1300' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('chatroom-theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+</defs></svg>
+
+<main class="auth" id="auth" hidden>
+  <div class="card">
+    <div class="logo" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg></div>
+    <h1>ChatRoom</h1>
+    <div class="seg"><button type="button" data-tab="login" class="on">Entrar</button><button type="button" data-tab="signup">Crear cuenta</button></div>
+    <form id="f-login" novalidate>
+      <label class="field">Correo<input name="email" type="email" autocomplete="email"></label>
+      <label class="field">Contraseña<input name="password" type="password" autocomplete="current-password"></label>
+      <button class="btn">Entrar</button>
+    </form>
+    <form id="f-signup" hidden novalidate>
+      <label class="field">Nombre de usuario<input name="username" maxlength="20" autocomplete="username"></label>
+      <label class="field">Correo<input name="email" type="email" autocomplete="email"></label>
+      <label class="field">Contraseña (mínimo 8 caracteres)<input name="password" type="password" autocomplete="new-password"></label>
+      <button class="btn">Crear cuenta</button>
+    </form>
+    <p class="alert" id="auth-msg" role="alert"></p>
+  </div>
+</main>
+
+<div class="app" id="app" hidden>
+  <nav class="nav" aria-label="Principal">
+    <div class="brand" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg></div>
+    <button data-go="chats"><svg class="i"><use href="#i-chat"/></svg><span>Chats</span></button>
+    <button data-go="groups"><svg class="i"><use href="#i-users"/></svg><span>Grupos</span></button>
+    <button data-go="explore"><svg class="i"><use href="#i-compass"/></svg><span>Explorar</span></button>
+    <button data-go="profile"><svg class="i"><use href="#i-user"/></svg><span>Perfil</span></button>
+    <button class="theme" id="theme" aria-label="Cambiar tema"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
+  </nav>
+
+  <section class="list">
+    <header><h1 id="title"></h1></header>
+    <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" disabled autocomplete="off"></label>
+    <div class="items" id="items"></div>
+    <div class="settings" id="settings" hidden>
+      <h3>Apariencia</h3>
+      <div class="seg"><button data-theme-set="dark">Oscuro</button><button data-theme-set="light">Claro</button></div>
+      <h3>Tu perfil</h3>
+      <div class="me">
+        <div class="av big" id="me-av"></div>
+        <div><b id="me-name"></b><small id="me-user"></small><small id="me-since"></small></div>
+      </div>
+      <button type="button" class="btn ghost" id="pick">Cambiar foto</button>
+      <input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <form id="f-profile" novalidate>
+        <label class="field">Nombre visible<input name="display_name" maxlength="40"></label>
+        <label class="field">Biografía<textarea name="bio" rows="3" maxlength="160"></textarea></label>
+        <button class="btn">Guardar cambios</button>
+      </form>
+      <p class="alert" id="profile-msg" role="status"></p>
+      <button type="button" class="btn ghost" id="logout">Cerrar sesión</button>
+    </div>
+  </section>
+
+  <section class="pane">
+    <header class="phead" id="phead" hidden>
+      <button class="ic back" id="back" aria-label="Volver"><svg class="i"><use href="#i-back"/></svg></button>
+      <div class="av" id="pav"></div>
+      <div><b id="ptitle"></b><small id="psub"></small></div>
+    </header>
+    <div class="msgs" id="msgs">
+      <div class="empty"><svg class="i"><use href="#i-chat"/></svg><h3>Elige una conversación</h3><p>Tus mensajes se mostrarán aquí.</p></div>
+    </div>
+    <div class="typing" id="typing" hidden aria-label="Escribiendo"><i></i><i></i><i></i></div>
+    <form class="composer" onsubmit="return false">
+      <input placeholder="Escribe un mensaje" disabled aria-label="Mensaje">
+      <button class="send" disabled aria-label="Enviar"><svg class="i"><use href="#i-send"/></svg></button>
+    </form>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

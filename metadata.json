@@ -1,0 +1,6 @@
+{
+  "name": "Chat Room",
+  "description": "Salas de chat en tiempo real con servidores gestionados por su dueño, amigos, mensajes de texto, audios e imágenes limitadas.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
